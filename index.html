@@ -55,6 +55,23 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(7,8,10,.92);backdrop
 
 /* Shot selector strip */
 .tier-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.zone{position:relative;padding:18px 18px 16px;margin-bottom:22px;border:1px solid var(--line)}
+.zone.ai{background:radial-gradient(120% 140% at 0% 0%,rgba(0,229,160,.10),rgba(0,229,160,.02) 45%,transparent 70%);border-color:rgba(0,229,160,.35);border-left:4px solid var(--mint)}
+.zone.cl{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent);border-left:4px solid #8a93a6}
+.zone .ai-band{margin-bottom:0;background:none;border:0;padding:0}
+.zone .ai-band .tg-h{display:none}
+.zone .tier-groups{margin-bottom:0}
+.zone-h{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.zone-n{font-family:var(--mono);font-weight:700;font-size:13px;width:34px;height:34px;display:grid;place-items:center;flex:none}
+.zone.ai .zone-n{background:var(--mint);color:#04140e}
+.zone.cl .zone-n{background:#8a93a6;color:#0b0d11}
+.zone-t{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.zone.ai .zone-t{color:var(--mint)}
+.zone.cl .zone-t{color:var(--ink)}
+.zone-s{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:3px}
+.zone-vs{display:flex;align-items:center;gap:12px;margin:-6px 0 16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.zone-vs::before,.zone-vs::after{content:'';flex:1;height:1px;background:var(--line2)}
+@media (max-width:760px){.zone{padding:14px 12px}.zone-t{font-size:18px}}
 .tgroup{background:var(--s1);border:1px solid var(--line);padding:10px}
 .tg-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .tg-h .tc{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -254,8 +271,15 @@ table.sum tbody tr.ai-row:hover{background:rgba(0,229,160,.1)}
 
   <!-- PANEL 1: SHOT BREAKDOWN -->
   <section class="panel on" id="p-shots">
-    <div id="aiBand"></div>
-    <div class="tier-groups" id="tierGroups"></div>
+    <div class="zone ai">
+      <div class="zone-h"><div class="zone-n">A</div><div><div class="zone-t">AI / Гибридный пайплайн</div><div class="zone-s">Full AI планы и 3D-грейшейд → AI-финал · отдельный ценовой стек</div></div></div>
+      <div id="aiBand"></div>
+    </div>
+    <div class="zone-vs">vs</div>
+    <div class="zone cl">
+      <div class="zone-h"><div class="zone-n">B</div><div><div class="zone-t">Классический VFX · 2D / 3D-шоты</div><div class="zone-s">Разбор по операциям: трекинг, ротоскоп, кеинг, клинап, FX, композ · категории I–III</div></div></div>
+      <div class="tier-groups" id="tierGroups"></div>
+    </div>
     <div class="shot-grid" id="shotStage">
       <div class="card">
         <div class="view" id="view">
